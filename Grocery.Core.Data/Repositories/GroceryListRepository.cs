@@ -12,31 +12,25 @@ namespace Grocery.Core.Data.Repositories
             groceryLists = [
                 new GroceryList(1, "Boodschappen familieweekend", DateOnly.Parse("2024-12-14"), "#FF6A00", 1),
                 new GroceryList(2, "Kerstboodschappen", DateOnly.Parse("2024-12-07"), "#626262", 1),
-                new GroceryList(3, "Weekend boodschappen", DateOnly.Parse("2024-11-30"), "#003300", 1)];
+                new GroceryList(3, "doordeweekse boodschappen", DateOnly.Parse("2025-9-05"), "# 0728ff", 1),
+                new GroceryList(4, "Weekend boodschappen", DateOnly.Parse("2024-11-30"), "#003300", 1)];
         }
 
-        public List<GroceryList> GetAll()
-        {
-            return groceryLists;
-        }
-        public GroceryList Add(GroceryList item)
-        {
+        public List<GroceryList> GetAll() => groceryLists;
+
+        public GroceryList Add(GroceryList item) {
             throw new NotImplementedException();
         }
 
-        public GroceryList? Delete(GroceryList item)
-        {
+        public GroceryList? Delete(GroceryList item) {
             throw new NotImplementedException();
         }
 
-        public GroceryList? Get(int id)
-        {
-            throw new NotImplementedException();
-        }
-
-        public GroceryList? Update(GroceryList item)
-        {
-            throw new NotImplementedException();
+        public GroceryList? Get(int id) => groceryLists.FirstOrDefault(g => g.Id == id);
+        public GroceryList? Update(GroceryList item) {
+            GroceryList? groceryList = groceryLists.FirstOrDefault(g => g.Id == item.Id);
+            groceryList = item;
+            return groceryList;
         }
     }
 }
